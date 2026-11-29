@@ -1,4 +1,4 @@
--- Star Guts Pool for Dice Have No Eyes 1.0.
+-- Mod Name: Star Guts Pool
 -- Load the screen from the installed game before attaching the mod.
 
 local screen_path = "src/states/unlock.lua"
