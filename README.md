@@ -1,6 +1,6 @@
 # Star Guts Pool
 
-Manage your upgrade pool from the Star Guts menu in Dice Have No Eyes. Tested on build `2026.11.27-76d72f4`.
+Manage your upgrade pool from the Star Guts menu in Dice Have No Eyes. Tested on build `2026.11.30-aa562bc`.
 
 ## Install
 

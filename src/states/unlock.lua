@@ -2,7 +2,7 @@
 -- Load the screen from the installed game before attaching the mod.
 
 local screen_path = "src/states/unlock.lua"
-local supported_build = "2026.11.27-76d72f4"
+local supported_build = "2026.11.30-aa562bc"
 local utf8 = require("utf8")
 
 local function little_endian(bytes, position, size)
