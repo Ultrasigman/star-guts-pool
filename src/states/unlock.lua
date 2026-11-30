@@ -1872,21 +1872,23 @@ function state:draw()
 end
 
 local source = original_file(screen_path)
-if BUILD_ID == supported_build then
-	local ok, patched = pcall(attach_to_screen, (source:gsub("\r\n", "\n")))
-	if ok then
-		local state = patched(Pool)
-		local favorites = favorite_keys()
-		if favorites:size() > 0 then
-			local bans = require("src.bans")
-			local banned = bans:get()
-			if remove_favorite_bans(banned, favorites) then bans:_store(banned:to_table()) end
-		end
-		print("Star Guts Pool enabled for " .. BUILD_ID)
-		return state
-	end
-	print("Star Guts Pool skipped: " .. tostring(patched))
-else
-	print("Star Guts Pool uses the original screen for build " .. tostring(BUILD_ID))
+if BUILD_ID ~= supported_build then
+	print("Star Guts Pool was tested on " .. supported_build .. ", running on " .. tostring(BUILD_ID))
 end
+local ok, state = pcall(function()
+	local patched = attach_to_screen((source:gsub("\r\n", "\n")))
+	local state = patched(Pool)
+	local favorites = favorite_keys()
+	if favorites:size() > 0 then
+		local bans = require("src.bans")
+		local banned = bans:get()
+		if remove_favorite_bans(banned, favorites) then bans:_store(banned:to_table()) end
+	end
+	return state
+end)
+if ok then
+	print("Star Guts Pool enabled for " .. tostring(BUILD_ID))
+	return state
+end
+print("Star Guts Pool skipped: " .. tostring(state))
 return assert(loadstring(source, "@" .. screen_path))()
